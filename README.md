@@ -66,6 +66,14 @@ docker compose exec itone-backend php artisan key:generate --ansi
 docker compose exec itone-backend php artisan migrate --seed
 ```
 
+#### 8) Gerar a documentação da API com o Scribe
+
+```shell
+docker compose exec -u1000:1000 itone-backend php artisan scribe:generate
+```
+
+Após gerar, acesse `http://localhost:8080/docs` para visualizar a documentação.
+
 Agora basta acessar `http://localhost:8080` no seu browser.
 
 ----
