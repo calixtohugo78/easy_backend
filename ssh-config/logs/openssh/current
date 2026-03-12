@@ -1,0 +1,24 @@
+2026-03-12 09:16:20.494188131  Server listening on 0.0.0.0 port 2222.
+2026-03-12 09:16:20.494253798  Server listening on :: port 2222.
+2026-03-12 09:16:20.497172734  Connection to localhost (::1) 2222 port [tcp/*] succeeded!
+2026-03-12 09:16:20.504204652  Connection closed by ::1 port 54166
+2026-03-12 09:16:28.861731411  Received signal 15; terminating.
+2026-03-12 09:17:50.797995340  Server listening on 0.0.0.0 port 2222.
+2026-03-12 09:17:50.798067534  Server listening on :: port 2222.
+2026-03-12 09:17:50.799642790  Connection to localhost (::1) 2222 port [tcp/*] succeeded!
+2026-03-12 09:17:50.805521022  Connection closed by ::1 port 42856
+2026-03-12 09:36:55.306665685  Received signal 15; terminating.
+2026-03-12 16:18:07.257854169  Server listening on 0.0.0.0 port 2222.
+2026-03-12 16:18:07.259324340  Server listening on :: port 2222.
+2026-03-12 16:18:08.243267500  Connection to localhost (::1) 2222 port [tcp/*] succeeded!
+2026-03-12 16:18:08.254064847  Connection closed by ::1 port 57074
+2026-03-12 16:18:23.553584690  Received signal 15; terminating.
+2026-03-12 16:19:57.035644702  Server listening on 0.0.0.0 port 2222.
+2026-03-12 16:19:57.037879356  Server listening on :: port 2222.
+2026-03-12 16:19:58.024166994  Connection to localhost (::1) 2222 port [tcp/*] succeeded!
+2026-03-12 16:19:58.035387642  Connection closed by ::1 port 39590
+2026-03-12 16:56:16.765340981  Received signal 15; terminating.
+2026-03-12 16:56:25.508207677  Server listening on 0.0.0.0 port 2222.
+2026-03-12 16:56:25.508297222  Server listening on :: port 2222.
+2026-03-12 16:56:26.500835436  Connection to localhost (::1) 2222 port [tcp/*] succeeded!
+2026-03-12 16:56:26.511740922  Connection closed by ::1 port 57038

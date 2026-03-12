@@ -1,0 +1,85 @@
+volumes:
+    itone-data-mariadb10:
+        driver: local
+    itone-test-data-mariadb10:
+        driver: local
+
+services:
+    mariadb10-database:
+        image: mariadb:10.4.14
+        volumes:
+            - .:/app:delegated
+            - itone-data-mariadb10:/var/lib/mysql
+        ports:
+            - "3306:3306"
+        command:
+            --sql_mode=ALLOW_INVALID_DATES --innodb-buffer-pool-size=512M --sort-buffer-size=128M
+        environment:
+            - MYSQL_ROOT_PASSWORD=root
+            - TZ=America/Sao_Paulo
+
+    mariadb10-test-database:
+        image: mariadb:10.4.14
+        volumes:
+            - .:/app:delegated
+            - itone-test-data-mariadb10:/var/lib/mysql
+        ports:
+            - "3307:3306"
+        command:
+            --sql_mode=ALLOW_INVALID_DATES --innodb-buffer-pool-size=512M --sort-buffer-size=128M
+        environment:
+            - MYSQL_ROOT_PASSWORD=root
+            - TZ=America/Sao_Paulo
+
+    redis-database:
+        image: redis:7.2.1
+        ports:
+            - "6379:6379"
+
+    itone-backend:
+        build: .
+        ports:
+            - "8080:80"
+        volumes:
+            - .:/app:delegated
+            - ~/.composer:/root/.composer:delegated
+        links:
+            - mariadb10-database
+            - mariadb10-test-database
+            - redis-database
+            - mailpit
+            - ssh-server
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+
+    mailpit:
+        image: axllent/mailpit
+        volumes:
+            - ./data:/data
+        ports:
+            - 8025:8025
+            - 1025:1025
+        environment:
+            MP_MAX_MESSAGES: 5000
+            MP_DATABASE: /data/mailpit.db
+            MP_SMTP_AUTH_ACCEPT_ANY: 1
+            MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+    ssh-server:
+        image: linuxserver/openssh-server:latest
+        ports:
+            - "2222:2222"
+        environment:
+            - PUID=1000
+            - PGID=1000
+            - TZ=America/Sao_Paulo
+            - USER_NAME=test
+            - USER_PASSWORD=123456
+            - PASSWORD_ACCESS=true
+            - PUBLIC_KEY=
+            - SUDO_ACCESS=false
+            - USER_CUSTOM_ENV=
+        volumes:
+            - ./ssh-config:/config
+        restart: unless-stopped
+
